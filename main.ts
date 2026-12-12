@@ -54,6 +54,11 @@ function validateGate(text: string): void {
   if (text.trim().length === 0) fail("visible-text", "line is only whitespace");
   if (text !== text.trim())
     fail("no-padding", "line has leading or trailing whitespace padding");
+  // A stray URL or handle would read as promo to the judge and break the
+  // noodle's-eye voice, so reject them outright rather than trusting the
+  // text to stay clean.
+  if (/https?:\/\/|www\.|@\w/.test(text))
+    fail("no-links", "line contains a link or handle");
 
   for (let i = 0; i < chars.length; i++) {
     const ch = chars[i];
